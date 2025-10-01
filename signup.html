@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J's 3D Model Shop - Sign Up</title>
+    <link rel="stylesheet" type="text/css" href="Store_Front_Design.css">
+</head>
+<body>
+    <h1 class="head" id="head1">J's 3D Model Shop</h1>
+    <a href="index.html"><img src="3d-printing-icon-Graphics-13313078-1-1-580x386.jpg" id="logo"></a>
+    
+    <h2 id="navvy"><nav>
+        <ul class="list">
+            <li><a class="link" href="index.html">Home</a></li>
+            <li><a class="link" href="#">Products</a></li>
+            <li><a class="link" href="#">About Us</a></li>
+            <li><a class="link" href="#">Shopping Cart</a></li>
+            <li><a class="link" href="#">Login</a></li>
+            <li><a class="link active" href="Untitled-1.html">Sign Up</a></li>
+            <li><a class="link" href="#">Contact Us</a></li>
+        </ul>
+    </nav></h2>
+
+    <div class="signup-container">
+        <div class="signup-form">
+            <h2>Create Your Account</h2>
+            <p class="subtitle">Join our 3D modeling community today</p>
+            
+            <form id="signupForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName" class="form-label">First Name *</label>
+                        <input type="text" class="form-control" id="firstName" required>
+                        <div class="error-message" id="firstNameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName" class="form-label">Last Name *</label>
+                        <input type="text" class="form-control" id="lastName" required>
+                        <div class="error-message" id="lastNameError"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address *</label>
+                    <input type="email" class="form-control" id="email" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">Password *</label>
+                    <input type="password" class="form-control" id="password" required>
+                    <div class="password-strength" id="passwordStrength"></div>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                    <input type="password" class="form-control" id="confirmPassword" required>
+                    <div class="error-message" id="confirmPasswordError"></div>
+                </div>
+                
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="termsAndConditions" required>
+                    <label class="form-check-label" for="termsAndConditions">
+                        I agree to the <a href="#" class="text-link">Terms and Conditions</a> *
+                    </label>
+                    <div class="terms-error" id="termsError"></div>
+                </div>
+                
+                <button type="submit" class="btn-primary">Create Account</button>
+                
+                <div class="login-link">
+                    <p>Already have an account? <a href="#" class="text-link">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <aside>
+        <img src="ad_7up175baby.jpg" id="fake">
+    </aside>
+
+   <footer id="foot2">
+    <P> 
+        Terms of Service
+        &nbsp;&nbsp;-&nbsp;&nbsp;
+        Cookie and privacy policy
+        &nbsp;&nbsp;-&nbsp;&nbsp;
+        Copyright &copy; 2025 J's 3D Model Shop
+    </P>
+</footer>
+
+    <script>
+        // Validation functions
+        function validateFirstName() {
+            const firstName = document.getElementById('firstName');
+            const value = firstName.value.trim();
+            
+            if (value === '') {
+                showError(firstName, 'First name is required', 'firstNameError');
+                return false;
+            } else if (value.length < 2) {
+                showError(firstName, 'First name must be at least 2 characters', 'firstNameError');
+                return false;
+            } else {
+                showSuccess(firstName, 'firstNameError');
+                return true;
+            }
+        }
+
+        function validateLastName() {
+            const lastName = document.getElementById('lastName');
+            const value = lastName.value.trim();
+            
+            if (value === '') {
+                showError(lastName, 'Last name is required', 'lastNameError');
+                return false;
+            } else if (value.length < 2) {
+                showError(lastName, 'Last name must be at least 2 characters', 'lastNameError');
+                return false;
+            } else {
+                showSuccess(lastName, 'lastNameError');
+                return true;
+            }
+        }
+
+        function validateEmail() {
+            const email = document.getElementById('email');
+            const value = email.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (value === '') {
+                showError(email, 'Email is required', 'emailError');
+                return false;
+            } else if (!emailRegex.test(value)) {
+                showError(email, 'Please enter a valid email address (e.g., joe@test.com)', 'emailError');
+                return false;
+            } else {
+                showSuccess(email, 'emailError');
+                return true;
+            }
+        }
+
+        function validatePassword() {
+            const password = document.getElementById('password');
+            const value = password.value;
+            const passwordStrength = document.getElementById('passwordStrength');
+            
+            if (value === '') {
+                showError(password, 'Password is required', 'passwordError');
+                passwordStrength.className = 'password-strength';
+                return false;
+            } else if (value.length < 6) {
+                showError(password, 'Password must be at least 6 characters long', 'passwordError');
+                passwordStrength.className = 'password-strength password-weak';
+                return false;
+            } else {
+                // Check password strength
+                let strength = 'weak';
+                if (value.length >= 8) {
+                    strength = 'medium';
+                    if (/[A-Z]/.test(value) && /[0-9]/.test(value) && /[^A-Za-z0-9]/.test(value)) {
+                        strength = 'strong';
+                    }
+                }
+                
+                passwordStrength.className = `password-strength password-${strength}`;
+                showSuccess(password, 'passwordError');
+                return true;
+            }
+        }
+
+        function validateConfirmPassword() {
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirmPassword');
+            const passwordValue = password.value;
+            const confirmValue = confirmPassword.value;
+            
+            if (confirmValue === '') {
+                showError(confirmPassword, 'Please confirm your password', 'confirmPasswordError');
+                return false;
+            } else if (passwordValue !== confirmValue) {
+                showError(confirmPassword, 'Passwords do not match', 'confirmPasswordError');
+                return false;
+            } else {
+                showSuccess(confirmPassword, 'confirmPasswordError');
+                return true;
+            }
+        }
+
+        function validateTerms() {
+            const terms = document.getElementById('termsAndConditions');
+            const termsError = document.getElementById('termsError');
+            
+            if (!terms.checked) {
+                termsError.textContent = 'You must agree to the terms and conditions';
+                return false;
+            } else {
+                termsError.textContent = '';
+                return true;
+            }
+        }
+
+        function showError(inputElement, message, errorId) {
+            inputElement.classList.remove('valid-field');
+            inputElement.classList.add('invalid-field');
+            
+            const errorElement = document.getElementById(errorId);
+            errorElement.textContent = message;
+            errorElement.className = 'error-message';
+        }
+
+        function showSuccess(inputElement, errorId) {
+            inputElement.classList.remove('invalid-field');
+            inputElement.classList.add('valid-field');
+            
+            const errorElement = document.getElementById(errorId);
+            errorElement.textContent = '';
+            errorElement.className = 'success-message';
+        }
+
+        function validateForm() {
+            const isFirstNameValid = validateFirstName();
+            const isLastNameValid = validateLastName();
+            const isEmailValid = validateEmail();
+            const isPasswordValid = validatePassword();
+            const isConfirmPasswordValid = validateConfirmPassword();
+            const isTermsValid = validateTerms();
+            
+            return isFirstNameValid && isLastNameValid && isEmailValid && 
+                   isPasswordValid && isConfirmPasswordValid && isTermsValid;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('signupForm');
+            
+            // Add real-time validation as user types or moves away from fields
+            document.getElementById('firstName').addEventListener('blur', validateFirstName);
+            document.getElementById('lastName').addEventListener('blur', validateLastName);
+            document.getElementById('email').addEventListener('blur', validateEmail);
+            document.getElementById('password').addEventListener('blur', validatePassword);
+            document.getElementById('confirmPassword').addEventListener('blur', validateConfirmPassword);
+            document.getElementById('termsAndConditions').addEventListener('change', validateTerms);
+            
+            // Add input event listeners to clear errors as user types
+            document.getElementById('firstName').addEventListener('input', function() {
+                if (this.value.trim() !== '') {
+                    this.classList.remove('invalid-field');
+                    document.getElementById('firstNameError').textContent = '';
+                }
+            });
+            
+            document.getElementById('lastName').addEventListener('input', function() {
+                if (this.value.trim() !== '') {
+                    this.classList.remove('invalid-field');
+                    document.getElementById('lastNameError').textContent = '';
+                }
+            });
+            
+            document.getElementById('email').addEventListener('input', function() {
+                if (this.value.trim() !== '') {
+                    this.classList.remove('invalid-field');
+                    document.getElementById('emailError').textContent = '';
+                }
+            });
+            
+            document.getElementById('password').addEventListener('input', function() {
+                if (this.value !== '') {
+                    this.classList.remove('invalid-field');
+                    document.getElementById('passwordError').textContent = '';
+                    validatePassword(); // Update password strength indicator
+                }
+            });
+            
+            document.getElementById('confirmPassword').addEventListener('input', function() {
+                if (this.value !== '') {
+                    this.classList.remove('invalid-field');
+                    document.getElementById('confirmPasswordError').textContent = '';
+                }
+            });
+            
+            // Form submission handler
+            form.addEventListener('submit', function(event) {
+                event.preventDefault(); // Prevent form submission
+                
+                if (validateForm()) {
+                    // Form is valid - show success message
+                    alert('Account created successfully! Welcome to J\'s 3D Model Shop.');
+                    // In a real application, you would submit the form here
+                    // form.submit();
+                } else {
+                    // Form is invalid - scroll to first error
+                    const firstError = document.querySelector('.invalid-field');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
